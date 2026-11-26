@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skinelle | Feedback</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/feedback.css">
+  <link rel="stylesheet" href="css/skinelle-modern.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg glass-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="dashboard.html">
+        <img src="assets/skinelle-logo.png" alt="Skinelle Logo" class="skinelle-nav-logo">
+        <span>Skinelle</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#userNav" aria-controls="userNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="userNav">
+        <ul class="navbar-nav ms-auto gap-2 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li><li class="nav-item"><a class="nav-link" href="routine.html">My Routine</a></li><li class="nav-item"><a class="nav-link" href="ingredients.html">Ingredients View</a></li><li class="nav-item"><a class="nav-link" href="matcher.html">Skin Matcher</a></li><li class="nav-item"><a class="nav-link active" href="feedback.html">Feedback</a></li><li class="nav-item"><a class="btn btn-sm btn-outline-danger rounded-pill px-3 ms-lg-2" href="index.html" id="userLogoutBtn">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <header class="mb-4">
+      <h1 class="h3 fw-bold mb-1">Give Feedback &amp; Star Rating</h1>
+      <p class="small text-muted mb-0">Tell the Skinelle team what is working well and what could be clearer or more useful.</p>
+    </header>
+
+    <div id="userFeedbackAlert" class="alert d-none small py-2 rounded-3" role="alert"></div>
+
+    <section class="glass-card p-4 mb-4">
+      <h2 class="h5 fw-bold mb-1">Send Feedback to Admin</h2>
+      <p class="small text-muted mb-3">Select your star rating and write your feedback or suggestion</p>
+
+      <form id="userFeedbackForm" class="row g-3">
+        <div class="col-md-5">
+          <label class="form-label small fw-semibold d-block">Star Rating (1 to 5 Stars)</label>
+          <div class="star-rating-group d-flex align-items-center gap-1 py-1" id="starRatingGroup">
+            <button type="button" class="star-btn active" data-value="1" aria-label="1 Star"><i class="bi bi-star-fill"></i></button>
+            <button type="button" class="star-btn active" data-value="2" aria-label="2 Stars"><i class="bi bi-star-fill"></i></button>
+            <button type="button" class="star-btn active" data-value="3" aria-label="3 Stars"><i class="bi bi-star-fill"></i></button>
+            <button type="button" class="star-btn active" data-value="4" aria-label="4 Stars"><i class="bi bi-star-fill"></i></button>
+            <button type="button" class="star-btn active" data-value="5" aria-label="5 Stars"><i class="bi bi-star-fill"></i></button>
+            <span class="ms-2 small fw-semibold badge badge-pink" id="selectedRatingLabel">5 / 5 Stars</span>
+          </div>
+          <input type="hidden" id="starRatingValue" value="5" required>
+        </div>
+
+        <div class="col-md-7">
+          <label for="suggestionInput" class="form-label small fw-semibold">Suggestion (Optional)</label>
+          <input type="text" id="suggestionInput" class="form-control" placeholder="e.g., Add more gentle barrier serums or ingredient tips">
+        </div>
+
+        <div class="col-12">
+          <label for="feedbackMessageInput" class="form-label small fw-semibold">Your Feedback / Message for Admin</label>
+          <textarea id="feedbackMessageInput" class="form-control" rows="3" placeholder="Write your feedback, experience, or support message for the admin..." required></textarea>
+        </div>
+
+        <div class="col-12">
+          <button type="submit" class="btn btn-skinelle px-4 py-2">
+            <i class="bi bi-send-fill me-1"></i> Submit Rating &amp; Feedback
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="glass-card p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h2 class="h5 fw-bold mb-1">My Submitted Feedback &amp; Admin Replies</h2>
+          <p class="small text-muted mb-0">View your sent ratings and any reply from the admin</p>
+        </div>
+        <span class="badge badge-pink" id="myFeedbackCountBadge">0 Sent</span>
+      </div>
+      <div id="myFeedbackHistory" class="d-flex flex-column gap-3"></div>
+    </section>
+  </main>
+
+  <footer class="skinelle-footer">
+    &bull; Skinelle &copy; 2026 | Your Personal Skincare Routine &amp; Ingredient Analytics Manager &bull;
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderStarsText(count) {
+      const n = Math.max(0, Math.min(5, Number(count) || 0));
+      let html = "";
+      for (let i = 1; i <= 5; i++) {
+        html += `<i class="bi ${i <= n ? "bi-star-fill text-warning" : "bi-star text-muted"}"></i>`;
+      }
+      return html;
+    }
+
+    const starButtons = document.querySelectorAll(".star-btn");
+    const starInput = document.getElementById("starRatingValue");
+    const ratingLabel = document.getElementById("selectedRatingLabel");
+
+    function setStarRating(val) {
+      const rating = Number(val) || 5;
+      starInput.value = String(rating);
+      ratingLabel.textContent = `${rating} / 5 ${rating === 1 ? "Star" : "Stars"}`;
+      starButtons.forEach((btn) => {
+        const btnVal = Number(btn.getAttribute("data-value"));
+        const icon = btn.querySelector("i");
+        if (btnVal <= rating) {
+          btn.classList.add("active");
+          icon.className = "bi bi-star-fill";
+        } else {
+          btn.classList.remove("active");
+          icon.className = "bi bi-star";
+        }
+      });
+    }
+
+    starButtons.forEach((btn) => {
+      btn.addEventListener("click", () => setStarRating(btn.getAttribute("data-value")));
+    });
+    setStarRating(5);
+
+    function renderMyFeedback() {
+      const container = document.getElementById("myFeedbackHistory");
+      const badge = document.getElementById("myFeedbackCountBadge");
+      const activeEmail = (localStorage.getItem("skinelle_active_user_email") || "mimi@skinelle.com").toLowerCase();
+      const allList = JSON.parse(localStorage.getItem("skinelle_feedback_list") || "[]");
+      const mine = allList.filter((item) => (item.email || "").toLowerCase() === activeEmail);
+      const displayList = mine;
+
+      badge.textContent = `${displayList.length} Sent`;
+
+      if (displayList.length === 0) {
+        container.innerHTML = `<p class="small text-muted mb-0">You have not submitted any feedback yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = displayList
+        .slice()
+        .reverse()
+        .map((fb) => {
+          const hasReply = Boolean(fb.reply && fb.reply.trim());
+          return `
+            <div class="feedback-item-card p-3">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                <span class="small fw-semibold">
+                  ${escapeHtml(fb.userName || "User")} <span class="text-muted fw-normal">&bull; ${escapeHtml(fb.date || "Recent")}</span>
+                </span>
+                <span class="badge badge-pink">${renderStarsText(fb.rating)} <span class="ms-1">${escapeHtml(fb.rating || "-")}/5</span></span>
+              </div>
+              <p class="small mb-1">${escapeHtml(fb.message)}</p>
+              ${fb.suggestion && fb.suggestion !== "None"
+                ? `<p class="small text-muted mb-2"><strong>Suggestion:</strong> ${escapeHtml(fb.suggestion)}</p>`
+                : ""}
+              <div class="p-2 rounded-3 mt-2 ${hasReply ? "reply-box-active" : "reply-box-waiting"}">
+                <div class="small fw-semibold" style="color: ${hasReply ? "var(--pink-dark)" : "#6c757d"};">
+                  <i class="bi ${hasReply ? "bi-reply-fill" : "bi-hourglass-split"} me-1"></i>
+                  ${hasReply ? "Admin Reply:" : "Awaiting Admin Reply"}
+                </div>
+                <div class="small mt-1">
+                  ${hasReply ? escapeHtml(fb.reply) : "No reply from admin yet."}
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    document.getElementById("userFeedbackForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const rating = document.getElementById("starRatingValue").value;
+      const suggestion = document.getElementById("suggestionInput").value.trim() || "None";
+      const message = document.getElementById("feedbackMessageInput").value.trim();
+      const userName = localStorage.getItem("skinelle_user_name") || "Mimi";
+      const email = localStorage.getItem("skinelle_active_user_email") || "mimi@skinelle.com";
+
+      const list = JSON.parse(localStorage.getItem("skinelle_feedback_list") || "[]");
+      list.push({
+        id: Date.now(),
+        userName,
+        email,
+        rating,
+        suggestion,
+        message,
+        reply: "",
+        date: new Date().toLocaleDateString()
+      });
+      localStorage.setItem("skinelle_feedback_list", JSON.stringify(list));
+
+      const alertBox = document.getElementById("userFeedbackAlert");
+      alertBox.className = "alert alert-success small py-2 rounded-3";
+      alertBox.textContent = "Thank you! Your star rating and feedback have been sent to the admin.";
+      e.target.reset();
+      setStarRating(5);
+      renderMyFeedback();
+    });
+
+    renderMyFeedback();
+  </script>
+  <script src="js/skinelle-app.js"></script>
+<script src="js/skinelle-notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Skinelle | Admin Dashboard</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"><link rel="stylesheet" href="css/admin-dashboard.css"><link rel="stylesheet" href="css/skinelle-modern.css"></head><body><nav class="navbar navbar-expand-lg glass-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="admin-dashboard.html">
+        <img src="assets/skinelle-logo.png" alt="Skinelle Logo" class="skinelle-nav-logo">
+        <span>Skinelle</span>
+        <span class="badge badge-pink admin-role-badge">Admin</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav" aria-controls="adminNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="adminNav">
+        <ul class="navbar-nav ms-auto gap-2 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="admin-dashboard.html">Dashboard</a></li><li class="nav-item"><a class="nav-link" href="admin-routine.html">User Routine</a></li><li class="nav-item"><a class="nav-link" href="admin-ingredients.html">Ingredients</a></li><li class="nav-item"><a class="nav-link" href="admin-matcher.html">Skin Matcher</a></li><li class="nav-item"><a class="nav-link" href="admin-feedback.html">Feedback</a></li><li class="nav-item"><a class="nav-link" href="admin-announcements.html">Customer Updates</a></li><li class="nav-item"><a class="btn btn-sm btn-outline-danger rounded-pill px-3 ms-lg-2" href="index.html" id="logout">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+<main class="container my-4"><header class="mb-4 d-flex align-items-center gap-3">
+  <div>
+    <div class="d-flex align-items-center gap-2">
+      <h1 class="h3 fw-bold mb-0">Skinelle Admin Dashboard</h1>
+      <span class="badge badge-pink">Management Portal</span>
+    </div>
+    <p class="small text-muted mb-0">Manage registered user accounts, passwords, and monitor Skinelle content.</p>
+  </div>
+</header><div id="notice" class="alert d-none" role="status"></div><div class="alert alert-light border small">Demo environment: account and catalogue records are stored in this browser. Administrators can view or set user account passwords for testing and support purposes.</div><section class="row g-3 mb-4"><div class="col-md-4"><div class="glass-card p-3"><small class="text-muted">Registered users</small><div class="h3" id="kpiUsers">0</div></div></div><div class="col-md-4"><div class="glass-card p-3"><small class="text-muted">Ingredients</small><div class="h3" id="kpiIngredients">0</div></div></div><div class="col-md-4"><div class="glass-card p-3"><small class="text-muted">Matcher products</small><div class="h3" id="kpiProducts">0</div></div></div></section>
+<section class="mb-4">
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><div><h2 class="h5 fw-bold mb-1">User Analytics</h2><p class="small text-muted mb-0">Charts use customer accounts, skin profiles, routine progress and feedback submitted in this browser.</p></div><button id="refreshAnalytics" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-clockwise me-1"></i>Refresh charts</button></div>
+<div class="row g-3">
+<div class="col-lg-6"><div class="glass-card p-3 p-md-4 h-100"><h3 class="h6 fw-bold">Customer Skin Type Distribution</h3><div style="height:280px"><canvas id="skinTypeChart"></canvas></div></div></div>
+<div class="col-lg-6"><div class="glass-card p-3 p-md-4 h-100"><h3 class="h6 fw-bold">Routine Completion by Customer</h3><div style="height:280px"><canvas id="routineChart"></canvas></div></div></div>
+<div class="col-12"><div class="glass-card p-3 p-md-4"><h3 class="h6 fw-bold">Customer Feedback Ratings</h3><div style="height:260px"><canvas id="feedbackChart"></canvas></div><p class="form-text mb-0">Only ratings actually submitted by customers are included.</p></div></div>
+</div></section>
+<section class="glass-card p-4 mb-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <div>
+      <h2 class="h5 fw-bold mb-0">Add user account record</h2>
+      <p class="small text-muted mb-0">Create a new user account or inspect registered user passwords below.</p>
+    </div>
+  </div>
+  <form id="userForm" class="row g-2 mb-3">
+    <div class="col-md-3"><input id="userName" class="form-control" placeholder="Full name" required></div>
+    <div class="col-md-3"><input id="userEmail" type="email" class="form-control" placeholder="Email address" required></div>
+    <div class="col-md-2"><select id="userSkin" class="form-select"><option>Combination</option><option>Dry</option><option>Oily</option><option>Sensitive</option></select></div>
+    <div class="col-md-2">
+      <div class="input-group">
+        <input id="userNewPassword" type="password" class="form-control" placeholder="Password (min 8)" minlength="8">
+        <button class="btn btn-outline-secondary password-toggle" type="button" id="toggleNewUserPw" aria-label="Show password" title="Show password"><i class="bi bi-eye-slash"></i></button>
+      </div>
+    </div>
+    <div class="col-md-2"><button class="btn btn-skinelle w-100">Add user</button></div>
+  </form>
+  <div class="table-responsive glass-table">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Skin type</th>
+          <th>Status</th>
+          <th>Password</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="userRows"></tbody>
+    </table>
+  </div>
+  <p class="form-text mt-2 mb-0">Click the eye icon in the Password column to view or hide a registered user's password.</p>
+</section></main><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script><script src="js/skinelle-data.js"></script><script>
+const isAdmin=localStorage.getItem('skinelle_admin_logged_in')==='true';const $=id=>document.getElementById(id);const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));if(!isAdmin){$('notice').className='alert alert-warning';$('notice').textContent='Administrator sign-in is required to manage user accounts.';document.querySelectorAll('main input,main select,main button').forEach(x=>x.disabled=true)}$('logout').onclick=()=>localStorage.removeItem('skinelle_admin_logged_in');
+function getUsers(){
+  const users=SkinelleData.read('skinelle_users',[]),customers=SkinelleData.read('skinelle_customers',[]);
+  if(!users.some(u=>(u.email||'').toLowerCase()==='mimi@skinelle.com')){
+    users.unshift({id:1001,name:'Mimi',email:'mimi@skinelle.com',skinType:'Combination',status:'Active',password:'skinelle123'});
+    SkinelleData.write('skinelle_users',users);
+  }
+  customers.forEach(c=>{
+    if(!users.some(u=>(u.email||'').toLowerCase()===(c.email||'').toLowerCase())){
+      users.push({...c,password:c.password||null});
+    }
+  });
+  return users;
+}
+function persist(users){
+  SkinelleData.write('skinelle_users',users);
+  SkinelleData.write('skinelle_customers',users.map(u=>({name:u.name,email:u.email,skinType:u.skinType||'Combination',status:u.status||'Active',password:u.password||null})));
+}
+let skinChart=null,routineChart=null,feedbackChart=null;
+function analyticsUsers(){const unique=new Map();getUsers().forEach(u=>{const email=(u.email||'').trim().toLowerCase();if(email)unique.set(email,{...u,email})});return [...unique.values()]}
+function routinePercent(email){
+ const raw=localStorage.getItem('skinelle_routine_progress_'+email)||(email==='mimi@skinelle.com'?localStorage.getItem('skinelle_routine_progress'):null)||'{}';
+ let progress={};try{progress=JSON.parse(raw)||{}}catch{}
+ let done=0,total=0;
+ Object.values(progress).forEach(steps=>{if(steps&&typeof steps==='object'){['step1','step2','step3','step4'].forEach(k=>{total++;if(steps[k])done++})}});
+ if(!total){const concern=localStorage.getItem('skinelle_user_problem_'+email)||(email==='mimi@skinelle.com'?localStorage.getItem('skinelle_user_problem'):null)||'barrier';const steps=progress[concern]||{};total=4;done=['step1','step2','step3','step4'].filter(k=>!!steps[k]).length;}
+ return Math.round(done/Math.max(total,1)*100);
+}
+function drawAnalytics(){
+ if(typeof Chart==='undefined')return;
+ const users=analyticsUsers(),skinLabels=['Combination','Dry','Oily','Sensitive','Not specified'];
+ const skinCounts=skinLabels.map(label=>users.filter(u=>{const v=String(u.skinType||u.skin||'').trim().toLowerCase();return label==='Not specified'?!v:v===label.toLowerCase()}).length);
+ const feedback=SkinelleData.read('skinelle_feedback_list',[]);
+ const ratingCounts=[1,2,3,4,5].map(n=>feedback.filter(f=>Number(f.rating||f.stars)===n).length);
+ const base={responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}};
+ if(skinChart)skinChart.destroy();
+ skinChart=new Chart(document.getElementById('skinTypeChart'),{type:'doughnut',data:{labels:skinLabels,datasets:[{data:skinCounts,backgroundColor:['#d78ca8','#b8a0d9','#91b8d2','#a6c9b6','#d8c7b8'],borderWidth:2}]},options:base});
+ if(routineChart)routineChart.destroy();
+ routineChart=new Chart(document.getElementById('routineChart'),{type:'bar',data:{labels:users.map(u=>u.name||u.email),datasets:[{label:'Routine completion (%)',data:users.map(u=>routinePercent(u.email)),backgroundColor:'#d78ca8',borderRadius:7}]},options:{...base,scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}}},plugins:{legend:{display:false}}}});
+ if(feedbackChart)feedbackChart.destroy();
+ feedbackChart=new Chart(document.getElementById('feedbackChart'),{type:'bar',data:{labels:['1 Star','2 Stars','3 Stars','4 Stars','5 Stars'],datasets:[{label:'Number of ratings',data:ratingCounts,backgroundColor:'#b8a0d9',borderRadius:7}]},options:{...base,scales:{y:{beginAtZero:true,ticks:{precision:0}}},plugins:{legend:{display:false}}}});
+}
+function render(){
+  const users=getUsers();
+  $('userRows').innerHTML=users.length?users.map((u,i)=>{
+    const hasPw = typeof u.password === 'string' && u.password.length > 0;
+    const pwCell = hasPw
+      ? `<div class="d-inline-flex align-items-center gap-2">
+           <code class="pw-display px-2 py-1 rounded bg-light text-dark border" data-pw="${safe(u.password)}" data-visible="false">${'•'.repeat(Math.min(u.password.length, 12))}</code>
+           <button type="button" class="btn btn-sm btn-outline-secondary pw-reveal-btn" data-pw-toggle="${i}" title="Show password" aria-label="Show password"><i class="bi bi-eye"></i></button>
+         </div>`
+      : `<span class="badge bg-light text-muted border">Not set</span>`;
+    return `<tr>
+      <td class="fw-semibold">${safe(u.name)}</td>
+      <td class="small">${safe(u.email)}</td>
+      <td>${safe(u.skinType||'Combination')}</td>
+      <td><span class="badge ${u.status==='Suspended'?'bg-secondary':'bg-success'}">${safe(u.status||'Active')}</span></td>
+      <td>${pwCell}</td>
+      <td class="text-nowrap">
+        <button class="btn btn-sm btn-outline-secondary" data-toggle="${i}">${u.status==='Suspended'?'Activate':'Suspend'}</button>
+        <button class="btn btn-sm btn-outline-danger" data-delete="${i}">Delete</button>
+      </td>
+    </tr>`;
+  }).join(''):'<tr><td colspan="6" class="text-center text-muted">No user records.</td></tr>';
+  $('kpiUsers').textContent=users.length;
+  $('kpiIngredients').textContent=SkinelleData.ingredients().length;
+  $('kpiProducts').textContent=SkinelleData.products().length;
+  drawAnalytics();
+}
+$('refreshAnalytics').addEventListener('click',render);
+
+const toggleNewUserPw = $('toggleNewUserPw');
+if (toggleNewUserPw) {
+  toggleNewUserPw.addEventListener('click', () => {
+    const inp = $('userNewPassword');
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    toggleNewUserPw.innerHTML = `<i class="bi ${show ? 'bi-eye' : 'bi-eye-slash'}"></i>`;
+    toggleNewUserPw.title = show ? 'Hide password' : 'Show password';
+  });
+}
+
+$('userForm').onsubmit=e=>{
+  e.preventDefault();
+  if(!isAdmin)return;
+  const users=getUsers(),email=$('userEmail').value.trim().toLowerCase();
+  const rawPw=$('userNewPassword').value.trim();
+  if(users.some(u=>(u.email||'').toLowerCase()===email)){alert('An account with this email already exists.');return}
+  users.push({id:Date.now(),name:$('userName').value.trim(),email,skinType:$('userSkin').value,status:'Active',password:rawPw||null});
+  persist(users);
+  e.target.reset();
+  if($('userNewPassword')) $('userNewPassword').type='password';
+  if(toggleNewUserPw) toggleNewUserPw.innerHTML='<i class="bi bi-eye-slash"></i>';
+  render();
+  $('notice').className='alert alert-success';
+  $('notice').textContent=rawPw?'User account record and password saved.':'User record added. Password can be set when the user registers.';
+};
+
+$('userRows').onclick=e=>{
+  const pwBtn=e.target.closest('[data-pw-toggle]');
+  if(pwBtn){
+    const codeEl=pwBtn.parentElement.querySelector('.pw-display');
+    if(codeEl){
+      const realPw=codeEl.getAttribute('data-pw')||'';
+      const isVisible=codeEl.getAttribute('data-visible')==='true';
+      if(isVisible){
+        codeEl.textContent='•'.repeat(Math.min(realPw.length,12));
+        codeEl.setAttribute('data-visible','false');
+        pwBtn.innerHTML='<i class="bi bi-eye"></i>';
+        pwBtn.title='Show password';
+      }else{
+        codeEl.textContent=realPw;
+        codeEl.setAttribute('data-visible','true');
+        pwBtn.innerHTML='<i class="bi bi-eye-slash"></i>';
+        pwBtn.title='Hide password';
+      }
+    }
+    return;
+  }
+  const t=e.target.closest('[data-toggle]'),d=e.target.closest('[data-delete]');
+  if(t){const users=getUsers(),i=+t.dataset.toggle;users[i].status=users[i].status==='Suspended'?'Active':'Suspended';persist(users);render()}
+  if(d){const users=getUsers(),i=+d.dataset.delete;if(confirm('Delete this user account record?')){const email=users[i].email;users.splice(i,1);persist(users);const registered=SkinelleData.read('skinelle_users',[]).filter(u=>(u.email||'').toLowerCase()!==(email||'').toLowerCase());SkinelleData.write('skinelle_users',registered);render()}}
+};
+render();window.addEventListener('storage',render);
+</script></body></html>

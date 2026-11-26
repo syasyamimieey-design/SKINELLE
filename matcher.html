@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skinelle | Skin Matcher</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/matcher.css">
+  <link rel="stylesheet" href="css/skinelle-modern.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg glass-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="dashboard.html">
+        <img src="assets/skinelle-logo.png" alt="Skinelle Logo" class="skinelle-nav-logo">
+        <span>Skinelle</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#userNav" aria-controls="userNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="userNav">
+        <ul class="navbar-nav ms-auto gap-2 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li><li class="nav-item"><a class="nav-link" href="routine.html">My Routine</a></li><li class="nav-item"><a class="nav-link" href="ingredients.html">Ingredients View</a></li><li class="nav-item"><a class="nav-link active" href="matcher.html">Skin Matcher</a></li><li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li><li class="nav-item"><a class="btn btn-sm btn-outline-danger rounded-pill px-3 ms-lg-2" href="index.html" id="userLogoutBtn">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <header class="mb-4">
+      <h1 class="h3 fw-bold mb-1">Skin &amp; Ingredient Matcher</h1>
+      <p class="small text-muted mb-0">Explore the sample catalogue by skin type, skincare goal or ingredient. Review the product label and patch test before use.</p>
+    </header>
+
+    <div class="alert alert-light border small mb-4" role="note"><strong>Important:</strong> Product matches are educational suggestions based on the catalogue tags, not medical recommendations. Check the complete ingredient list, consider allergies and sensitivities, and consult a qualified professional for persistent skin concerns.</div>
+    <section class="glass-card p-4 mb-4">
+      <div class="row g-3">
+        <div class="col-12">
+          <label for="productSearch" class="form-label small fw-semibold">Search the product guide</label>
+          <input id="productSearch" class="form-control" type="search" placeholder="Search by product, category or ingredient…" autocomplete="off">
+        </div>
+        <div class="col-md-6">
+          <label for="filterSkinType" class="form-label small fw-semibold">Skin Type</label>
+          <select id="filterSkinType" class="form-select">
+            <option value="all">All Skin Types</option>
+            <option value="combination">Combination</option>
+            <option value="dry">Dry</option>
+            <option value="oily">Oily</option>
+            <option value="sensitive">Sensitive</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label for="filterGoal" class="form-label small fw-semibold">Primary Goal</label>
+          <select id="filterGoal" class="form-select">
+            <option value="all">All Goals</option>
+            <option value="barrier">Barrier Repair</option>
+            <option value="pores">Pore Care</option>
+            <option value="brightening">Brightening</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="row g-4" id="matcherResultsGrid"></section>
+  </main>
+
+  <footer class="skinelle-footer">
+    &bull; Skinelle &copy; 2026 | Your Personal Skincare Routine &amp; Ingredient Analytics Manager &bull;
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/skinelle-data.js"></script>
+  <script>
+    const baseProducts = [];
+    const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    function getAllProducts(){ return SkinelleData.products(); }
+    function renderMatcher(){
+      const skinVal=document.getElementById("filterSkinType").value;
+      const goalVal=document.getElementById("filterGoal").value;
+      const query=document.getElementById("productSearch").value.trim().toLowerCase();
+      const grid=document.getElementById("matcherResultsGrid");
+      const filtered=getAllProducts().filter(p=>{
+        const skinMatch=skinVal==="all"||p.skinTypes.map(x=>String(x).toLowerCase()).includes(skinVal);
+        const goalMatch=goalVal==="all"||String(p.goal).toLowerCase()===goalVal;
+        const text=[p.name,p.category,p.goal,p.actives,p.reason].join(" ").toLowerCase();
+        return skinMatch&&goalMatch&&(!query||text.includes(query));
+      });
+      if(!filtered.length){grid.innerHTML='<div class="col-12"><div class="glass-card p-4 small text-muted">No products match these filters. Try another skin type, goal or search term.</div></div>';return;}
+      grid.innerHTML=filtered.map(p=>`<div class="col-md-6"><article class="glass-card p-4 h-100"><span class="badge badge-pink text-capitalize mb-2">${safe(p.category)} · ${safe(p.goal)}</span><h2 class="h5 fw-bold mb-2">${safe(p.name)}</h2><p class="small text-muted mb-3">${safe(p.reason)}</p><p class="small mb-0"><strong>Key ingredients:</strong> ${safe(p.actives)}</p><p class="small text-muted mt-3 mb-2"><strong>Suitable tags:</strong> ${p.skinTypes.map(safe).join(", ")}</p><div class="pt-3 mt-3 border-top"><p class="small fw-semibold mb-2">Find this product at:</p><div class="d-flex flex-wrap gap-2"><a class="btn btn-sm btn-outline-success" href="https://www.watsons.com.my/search?text=${encodeURIComponent(p.name)}" target="_blank" rel="noopener noreferrer"><i class="bi bi-bag me-1"></i>Watsons</a><a class="btn btn-sm btn-outline-primary" href="https://guardian.com.my/search?text=${encodeURIComponent(p.name)}" target="_blank" rel="noopener noreferrer"><i class="bi bi-shop me-1"></i>Guardian</a><a class="btn btn-sm btn-outline-dark" href="https://www.sephora.my/search?keyword=${encodeURIComponent(p.name)}" target="_blank" rel="noopener noreferrer"><i class="bi bi-stars me-1"></i>Sephora</a></div></div></article></div>`).join("");
+    }
+    ["filterSkinType","filterGoal","productSearch"].forEach(id=>document.getElementById(id).addEventListener(id==="productSearch"?"input":"change",renderMatcher));
+    renderMatcher(); window.addEventListener('storage',e=>{if(e.key==='skinelle_matcher_products')renderMatcher();});
+  </script>
+  <script src="js/skinelle-app.js"></script>
+<script src="js/skinelle-notifications.js"></script>
+</body>
+</html>

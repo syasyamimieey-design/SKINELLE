@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skinelle | Ingredients View</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/ingredients.css">
+  <link rel="stylesheet" href="css/skinelle-modern.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg glass-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="dashboard.html">
+        <img src="assets/skinelle-logo.png" alt="Skinelle Logo" class="skinelle-nav-logo">
+        <span>Skinelle</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#userNav" aria-controls="userNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="userNav">
+        <ul class="navbar-nav ms-auto gap-2 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li><li class="nav-item"><a class="nav-link" href="routine.html">My Routine</a></li><li class="nav-item"><a class="nav-link active" href="ingredients.html">Ingredients View</a></li><li class="nav-item"><a class="nav-link" href="matcher.html">Skin Matcher</a></li><li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li><li class="nav-item"><a class="btn btn-sm btn-outline-danger rounded-pill px-3 ms-lg-2" href="index.html" id="userLogoutBtn">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <header class="mb-4">
+      <h1 class="h3 fw-bold mb-1">Skincare Ingredients Guide</h1>
+      <p class="small text-muted mb-0">Understand what common skincare ingredients do, which skin concerns they may support, and how to introduce them thoughtfully.</p>
+    </header>
+
+
+
+    <section class="alert alert-light border mb-4" role="note">
+      <div class="d-flex gap-2">
+        <i class="bi bi-info-circle mt-1" aria-hidden="true"></i>
+        <div class="small"><strong>How to use this guide:</strong> Ingredient suitability depends on the full formula, concentration and your skin’s tolerance. Introduce new products one at a time, patch test when appropriate, and follow the product label. This guide is educational and does not replace advice from a qualified healthcare professional.</div>
+      </div>
+    </section>
+
+    <section class="row g-4" id="ingredientCards" aria-live="polite"></section>
+  </main>
+
+  <footer class="skinelle-footer">
+    &bull; Skinelle &copy; 2026 | Your Personal Skincare Routine &amp; Ingredient Analytics Manager &bull;
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/skinelle-data.js"></script>
+  <script>
+    const safe = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function renderIngredients(){
+      const items=SkinelleData.ingredients(); const target=document.getElementById('ingredientCards');
+      target.innerHTML=items.length?items.map(x=>`<div class="col-md-6"><article class="glass-card p-4 h-100"><span class="badge badge-pink mb-2">${safe(x.category)}</span><h2 class="h5 fw-bold mb-2">${safe(x.name)}</h2><p class="small text-muted">${safe(x.function)}</p><p class="small mb-2"><strong>May suit:</strong> ${safe(x.suitable)}</p><p class="small mb-0"><strong>Use tip:</strong> ${safe(x.tip)}</p></article></div>`).join(''):'<div class="col-12"><div class="glass-card p-4 text-muted">No ingredients are available yet.</div></div>';
+    }
+    renderIngredients(); window.addEventListener('storage',e=>{if(e.key==='skinelle_ingredients')renderIngredients();});
+  </script>
+  <script src="js/skinelle-app.js"></script>
+<script src="js/skinelle-notifications.js"></script>
+</body>
+</html>

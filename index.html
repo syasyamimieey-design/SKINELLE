@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skinelle | Login &amp; Registration</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/skinelle-modern.css">
+</head>
+<body class="login-page">
+
+  <main class="auth-wrapper">
+    <div class="glass-card">
+      <header class="text-center mb-4">
+        <div class="brand-badge"><img src="assets/skinelle-logo.png" alt="Skinelle Logo" style="width:100%;height:100%;object-fit:contain;border-radius:0;"></div>
+        <h1 class="h3 fw-bold mb-1" style="color: var(--pink-primary);">Skinelle</h1>
+        <p class="small text-muted mb-0">A thoughtful space to understand your skin, build routines and explore ingredients</p>
+      </header>
+
+      <div class="row g-2 mb-3">
+        <div class="col-6">
+          <button type="button" id="tabUserLogin" class="btn btn-sm btn-skinelle w-100">
+            <i class="bi bi-person me-1"></i> User Login
+          </button>
+        </div>
+        <div class="col-6">
+          <button type="button" id="tabAdminLogin" class="btn btn-sm btn-outline-danger w-100 rounded-3 fw-semibold">
+            <i class="bi bi-shield-lock me-1"></i> Admin Login
+          </button>
+        </div>
+      </div>
+
+      <div class="alert alert-light border small py-2 mb-3" role="note">Skinelle is a browser-based demonstration. Use sample details only; do not enter real or sensitive personal information.</div>
+      <div id="authAlert" class="alert d-none small py-2 rounded-3" role="alert"></div>
+
+      <!-- User Login -->
+      <form id="userLoginForm">
+        <div class="mb-3">
+          <label for="userEmail" class="form-label small fw-semibold">Email Address</label>
+          <input type="email" class="form-control" id="userEmail" placeholder="mimi@skinelle.com" required>
+        </div>
+        <div class="mb-3">
+          <label for="userPassword" class="form-label small fw-semibold">Password</label>
+          <div class="input-group"><input type="password" class="form-control" id="userPassword" placeholder="Enter your password" required><button class="btn btn-outline-secondary password-toggle" type="button" data-toggle-password="userPassword" aria-label="Show password" title="Show password"><i class="bi bi-eye-slash"></i></button></div>
+        </div>
+        <button type="submit" class="btn btn-skinelle w-100 mb-2">Login as User</button>
+        <div class="text-center small mt-2 mb-3">
+          <a href="#" id="openCreateAccount" class="create-link">New here? Just create new account!</a>
+        </div>
+        <div class="text-center small text-muted">
+          Demo access: <strong>mimi@skinelle.com</strong> / <strong>skinelle123</strong>
+        </div>
+      </form>
+
+      <!-- Create New User Account -->
+      <form id="createAccountForm" class="d-none">
+        <div class="mb-3">
+          <label for="newFullName" class="form-label small fw-semibold">Full Name</label>
+          <input type="text" class="form-control" id="newFullName" placeholder="Mimi" required>
+        </div>
+        <div class="mb-3">
+          <label for="newEmail" class="form-label small fw-semibold">Email Address</label>
+          <input type="email" class="form-control" id="newEmail" placeholder="user@skinelle.com" required>
+        </div>
+        <div class="mb-3">
+          <label for="newSkinType" class="form-label small fw-semibold">Skin Type</label>
+          <select class="form-select" id="newSkinType">
+            <option value="Combination">Combination</option>
+            <option value="Dry">Dry / Dehydrated</option>
+            <option value="Oily">Oily / Acne-Prone</option>
+            <option value="Sensitive">Sensitive</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="newPassword" class="form-label small fw-semibold">Password (at least 8 characters)</label>
+          <div class="input-group"><input type="password" class="form-control" id="newPassword" minlength="8" placeholder="At least 8 characters" required><button class="btn btn-outline-secondary password-toggle" type="button" data-toggle-password="newPassword" aria-label="Show password" title="Show password"><i class="bi bi-eye-slash"></i></button></div>
+        </div>
+        <button type="submit" class="btn btn-skinelle w-100 mb-2">Create New Account</button>
+        <div class="text-center small mt-2">
+          <a href="#" id="backToUserLogin" class="create-link">Already have an account? Login here!</a>
+        </div>
+      </form>
+
+      <!-- Admin Login -->
+      <form id="adminLoginForm" class="d-none">
+        <div class="mb-3">
+          <label for="adminEmail" class="form-label small fw-semibold">Admin Email</label>
+          <input type="email" class="form-control" id="adminEmail" placeholder="admin@skinelle.com" required>
+        </div>
+        <div class="mb-3">
+          <label for="adminPassword" class="form-label small fw-semibold">Admin Password</label>
+          <div class="input-group"><input type="password" class="form-control" id="adminPassword" placeholder="Enter administrator password" required><button class="btn btn-outline-secondary password-toggle" type="button" data-toggle-password="adminPassword" aria-label="Show password" title="Show password"><i class="bi bi-eye-slash"></i></button></div>
+        </div>
+        <button type="submit" class="btn btn-skinelle w-100 mb-2">Login as Admin</button>
+        <div class="text-center small text-muted mt-2">
+          Demo administrator: <strong>admin@skinelle.com</strong> / <strong>admin123</strong>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="skinelle-footer">
+    &bull; Skinelle &copy; 2026 | A thoughtful space to understand your skin, build routines and explore ingredients &bull;
+  </footer>
+
+  <script>
+    const tabUserLogin = document.getElementById("tabUserLogin");
+    const tabAdminLogin = document.getElementById("tabAdminLogin");
+    const userLoginForm = document.getElementById("userLoginForm");
+    const createAccountForm = document.getElementById("createAccountForm");
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    const openCreateAccount = document.getElementById("openCreateAccount");
+    const backToUserLogin = document.getElementById("backToUserLogin");
+    const authAlert = document.getElementById("authAlert");
+    const USERS_KEY = "skinelle_users";
+
+    function ensureDemoUserSeeded() {
+      const users = readUsers();
+      if (!users.some(u => (u.email || "").trim().toLowerCase() === "mimi@skinelle.com")) {
+        users.unshift({
+          id: 1001,
+          name: "Mimi",
+          email: "mimi@skinelle.com",
+          skinType: "Combination",
+          password: "skinelle123",
+          concern: "barrier",
+          status: "Active",
+          createdAt: new Date().toISOString()
+        });
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      }
+    }
+    ensureDemoUserSeeded();
+
+    function readUsers() {
+      try { const value = JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); return Array.isArray(value) ? value : []; }
+      catch { return []; }
+    }
+    function readCustomers() {
+      try { const value = JSON.parse(localStorage.getItem("skinelle_customers") || "[]"); return Array.isArray(value) ? value : []; }
+      catch { return []; }
+    }
+    function showAlert(type, msg) {
+      authAlert.className = `alert alert-${type} small py-2 rounded-3`;
+      authAlert.textContent = msg;
+    }
+    function switchMode(mode) {
+      authAlert.classList.add("d-none");
+      userLoginForm.classList.add("d-none");
+      createAccountForm.classList.add("d-none");
+      adminLoginForm.classList.add("d-none");
+      tabUserLogin.className = mode === "admin" ? "btn btn-sm btn-outline-danger w-100 rounded-3 fw-semibold" : "btn btn-sm btn-skinelle w-100";
+      tabAdminLogin.className = mode === "admin" ? "btn btn-sm btn-skinelle w-100" : "btn btn-sm btn-outline-danger w-100 rounded-3 fw-semibold";
+      if (mode === "user") userLoginForm.classList.remove("d-none");
+      else if (mode === "register") createAccountForm.classList.remove("d-none");
+      else adminLoginForm.classList.remove("d-none");
+    }
+    document.querySelectorAll('[data-toggle-password]').forEach(button => {
+      button.addEventListener('click', () => {
+        const input = document.getElementById(button.dataset.togglePassword);
+        if (!input) return;
+        const reveal = input.type === 'password';
+        input.type = reveal ? 'text' : 'password';
+        button.innerHTML = `<i class="bi ${reveal ? 'bi-eye' : 'bi-eye-slash'}"></i>`;
+        button.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
+        button.title = reveal ? 'Hide password' : 'Show password';
+      });
+    });
+    tabUserLogin.addEventListener("click", () => switchMode("user"));
+    tabAdminLogin.addEventListener("click", () => switchMode("admin"));
+    openCreateAccount.addEventListener("click", e => { e.preventDefault(); switchMode("register"); });
+    backToUserLogin.addEventListener("click", e => { e.preventDefault(); switchMode("user"); });
+
+    userLoginForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("userEmail").value.trim().toLowerCase();
+      const password = document.getElementById("userPassword").value;
+      const accounts = readUsers();
+      const account = accounts.find(u => (u.email || "").trim().toLowerCase() === email && typeof u.password === "string" && u.password === password);
+      const customerRecords = readCustomers();
+      const customerRecord = customerRecords.find(u => (u.email || "").trim().toLowerCase() === email);
+      if (customerRecord && customerRecord.status === "Suspended") {
+        showAlert("danger", "This account is currently suspended. Please contact the Skinelle administrator.");
+        return;
+      }
+      if (account && account.status === "Suspended") {
+        showAlert("danger", "This account is currently suspended. Please contact the Skinelle administrator.");
+        return;
+      }
+      const demo = email === "mimi@skinelle.com" && password === "skinelle123";
+      const legacy = email === (localStorage.getItem("skinelle_user_email") || "").trim().toLowerCase()
+        && Boolean(localStorage.getItem("skinelle_user_pass"))
+        && password === localStorage.getItem("skinelle_user_pass");
+      if (account || demo || legacy) {
+        const profile = account || (legacy ? {
+          name: localStorage.getItem("skinelle_user_name") || "User",
+          email, skinType: localStorage.getItem("skinelle_user_skin") || "Combination",
+          concern: localStorage.getItem("skinelle_user_problem") || "barrier"
+        } : {name:"Mimi", email, skinType:"Combination", concern:"barrier"});
+        localStorage.setItem("skinelle_active_user_email", email);
+        localStorage.setItem("skinelle_user_name", profile.name || "User");
+        localStorage.setItem("skinelle_user_email", email);
+        localStorage.setItem("skinelle_user_skin", profile.skinType || "Combination");
+        if (profile.concern) localStorage.setItem("skinelle_user_problem", profile.concern);
+        showAlert("success", "Welcome back. Opening your skincare dashboard…");
+        setTimeout(() => window.location.href = "dashboard.html", 450);
+      } else {
+        showAlert("danger", "We couldn't verify those details. Check your email and password, or create an account.");
+      }
+    });
+
+    createAccountForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("newFullName").value.trim();
+      const email = document.getElementById("newEmail").value.trim().toLowerCase();
+      const skinType = document.getElementById("newSkinType").value;
+      const password = document.getElementById("newPassword").value;
+      if (name.length < 2) return showAlert("danger", "Please enter your full name.");
+      if (password.length < 8) return showAlert("danger", "Please use a password with at least 8 characters.");
+      const users = readUsers();
+      const existing = users.find(u => (u.email || "").toLowerCase() === email);
+      if (existing && existing.password) return showAlert("warning", "An account with this email already exists. Please sign in instead.");
+      if (email === "mimi@skinelle.com") return showAlert("warning", "This is the reserved demo account. Please use the demo login details.");
+      if (existing) {
+        existing.name = name; existing.skinType = skinType; existing.password = password;
+        existing.status = existing.status || "Active";
+      } else {
+        users.push({id: Date.now(), name, email, skinType, password, concern:"barrier", status:"Active", createdAt:new Date().toISOString()});
+      }
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      // Keep the existing demo data model in sync with the new account.
+      const customers = readCustomers();
+      if (!customers.some(c => (c.email || "").toLowerCase() === email)) {
+        customers.push({name, email, skinType, status:"Active"});
+        localStorage.setItem("skinelle_customers", JSON.stringify(customers));
+      }
+      document.getElementById("userEmail").value = email;
+      document.getElementById("userPassword").value = "";
+      switchMode("user");
+      showAlert("success", `Your account has been created, ${name}. Please sign in to continue.`);
+    });
+
+    adminLoginForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("adminEmail").value.trim().toLowerCase();
+      const password = document.getElementById("adminPassword").value;
+      if (email === "admin@skinelle.com" && password === "admin123") {
+        localStorage.setItem("skinelle_admin_logged_in", "true");
+        showAlert("success", "Administrator demo access confirmed. Opening the management dashboard…");
+        setTimeout(() => window.location.href = "admin-dashboard.html", 450);
+      } else showAlert("danger", "The administrator details are incorrect. Please check and try again.");
+    });
+  </script>
+</body>
+</html>
