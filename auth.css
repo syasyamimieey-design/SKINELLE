@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --pink-primary: #df3b72;
+  --pink-dark: #b32455;
+  --glass-bg: rgba(255, 248, 251, 0.44);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 24px 60px rgba(179, 36, 85, 0.22);
+  --text-dark: #381824;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-dark);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  background-color: #ffc7de;
+  background-image:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.1) 34%, transparent 35%),
+    linear-gradient(115deg, transparent 58%, rgba(255, 255, 255, 0.38) 59%, rgba(255, 255, 255, 0.08) 77%, transparent 78%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.14) 1px, transparent 1px, transparent 14px),
+    linear-gradient(145deg, #ffeaf2 0%, #ffc2da 48%, #f28cb6 100%);
+  background-attachment: fixed;
+}
+
+.auth-wrapper {
+  width: 100%;
+  max-width: 460px;
+  margin: auto;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-radius: 26px;
+  border: 1.5px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  padding: 2.2rem 2rem;
+}
+
+.brand-badge {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 10px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(255, 219, 234, 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  color: var(--pink-primary);
+}
+
+.form-control, .form-select {
+  background-color: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(223, 59, 114, 0.25);
+  color: var(--text-dark);
+  padding: 10px 14px;
+  border-radius: 13px;
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: #ffffff;
+  border-color: var(--pink-primary);
+  box-shadow: 0 0 0 0.22rem rgba(223, 59, 114, 0.18);
+}
+
+.btn-skinelle {
+  background: linear-gradient(135deg, #f46b9a, #df3b72);
+  color: #ffffff;
+  border: none;
+  border-radius: 13px;
+  font-weight: 600;
+  padding: 11px 18px;
+  box-shadow: 0 8px 20px rgba(223, 59, 114, 0.28);
+  transition: all 0.2s ease;
+}
+
+.btn-skinelle:hover {
+  background: linear-gradient(135deg, #df3b72, #b32455);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.create-link {
+  color: var(--pink-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+footer.skinelle-footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  padding: 12px 0 4px;
+}

@@ -1,0 +1,146 @@
+/* Skinelle minimal design system — shared UI refinements */
+:root{
+  --skin-ink:#263238; --skin-muted:#6b7479; --skin-primary:#9b7180;
+  --skin-primary-dark:#795461; --skin-soft:#f5eef0; --skin-border:#e8e2e4;
+  --skin-surface:#ffffff; --skin-canvas:#f7f7f6; --skin-shadow:0 12px 34px rgba(37,31,33,.06);
+}
+html{scroll-behavior:smooth}
+body{background:var(--skin-canvas)!important;color:var(--skin-ink)!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;line-height:1.6}
+h1,h2,h3,h4,h5,h6{color:#283238;letter-spacing:-.025em}
+p{line-height:1.65}
+.navbar.glass-navbar{background:rgba(255,255,255,.94)!important;backdrop-filter:blur(14px);border-bottom:1px solid var(--skin-border)!important;box-shadow:0 3px 18px rgba(20,20,20,.035);padding:.8rem 0}
+.navbar-brand{font-weight:750!important;letter-spacing:-.04em;color:#3d3438!important;font-size:1.2rem}
+.navbar-brand .bi{color:var(--skin-primary);font-size:1.05em}
+.navbar .nav-link{color:#60696d!important;font-weight:550;padding:.55rem .8rem!important;border-radius:9px;transition:background .2s,color .2s}
+.navbar .nav-link:hover,.navbar .nav-link.active{background:var(--skin-soft);color:var(--skin-primary-dark)!important}
+.navbar-toggler{border-color:var(--skin-border)!important}
+.navbar-toggler:focus{box-shadow:0 0 0 .2rem rgba(155,113,128,.15)}
+.glass-card,.glass-table,.feedback-item-card,.glass-navbar{border-color:var(--skin-border)!important}
+.glass-card{background:var(--skin-surface)!important;border:1px solid var(--skin-border)!important;border-radius:16px!important;box-shadow:var(--skin-shadow)!important;backdrop-filter:none!important;transition:transform .2s ease,box-shadow .2s ease}
+.glass-card:hover{box-shadow:0 16px 38px rgba(37,31,33,.085)!important}
+.btn-skinelle{background:var(--skin-primary)!important;border-color:var(--skin-primary)!important;color:#fff!important;border-radius:10px!important;font-weight:600!important;padding:.58rem 1rem!important}
+.btn-skinelle:hover,.btn-skinelle:focus{background:var(--skin-primary-dark)!important;border-color:var(--skin-primary-dark)!important;color:#fff!important}
+.btn-outline-danger{color:var(--skin-primary-dark)!important;border-color:#cdb9c0!important;border-radius:10px!important}
+.btn-outline-danger:hover{background:var(--skin-soft)!important;color:var(--skin-primary-dark)!important;border-color:#cdb9c0!important}
+.form-control,.form-select{border:1px solid #dfe2e3!important;border-radius:10px!important;min-height:43px;color:var(--skin-ink)!important;background-color:#fff!important}
+.form-control:focus,.form-select:focus{border-color:#b99ba5!important;box-shadow:0 0 0 .2rem rgba(155,113,128,.13)!important}
+.form-label{color:#414b50}
+.badge-pink{background:#f1e7eb!important;color:#795461!important;border:1px solid #e8d9df;font-weight:650;padding:.45rem .7rem;border-radius:999px}
+.kpi-value{color:var(--skin-primary-dark)!important;font-weight:750}
+.table{--bs-table-bg:transparent;--bs-table-hover-bg:#faf7f8;color:var(--skin-ink)}
+.table thead th{background:#f8f5f6;color:#596267;font-size:.76rem;text-transform:uppercase;letter-spacing:.055em;font-weight:700;border-bottom:1px solid var(--skin-border);white-space:nowrap}
+.table td,.table th{padding:.85rem .8rem;vertical-align:middle;border-color:#eee9eb}
+.glass-table{border:1px solid var(--skin-border)!important;border-radius:13px;overflow:hidden;background:#fff}
+.alert{border-radius:12px!important}
+footer.skinelle-footer{background:#fff!important;border-top:1px solid var(--skin-border)!important;color:#788085!important;margin-top:3rem!important;padding:1.2rem!important;font-size:.82rem!important}
+.auth-wrapper{padding:3rem 1rem!important}
+.auth-wrapper .glass-card{max-width:480px;margin:auto;padding:2.2rem!important}
+.brand-badge{background:var(--skin-soft)!important;color:var(--skin-primary-dark)!important;box-shadow:none!important;border:1px solid var(--skin-border)}
+.auth-wrapper h1{color:var(--skin-primary-dark)!important}
+.create-link{color:var(--skin-primary-dark)!important}
+.star-rating-group button{color:#c3a6b0}
+.star-rating-group button.active{color:#a47c8b}
+.progress{height:9px;border-radius:99px;background:#eee9eb}
+.progress-bar{background:var(--skin-primary)!important;border-radius:99px}
+.list-group-item{border-color:#eee9eb!important}
+canvas{max-width:100%}
+main.container{padding-bottom:1.5rem}
+main>header{padding:.25rem 0}
+main>header p{max-width:760px}
+:focus-visible{outline:3px solid rgba(155,113,128,.35)!important;outline-offset:2px}
+@media(max-width:767.98px){
+ .auth-wrapper{padding:1.25rem .75rem!important}
+ .auth-wrapper .glass-card{padding:1.35rem!important}
+ .glass-card{border-radius:13px!important}
+ main.container{margin-top:1.25rem!important}
+ .navbar .nav-link{margin:.12rem 0}
+ .table td,.table th{padding:.7rem .6rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Password visibility controls */
+.password-toggle{min-width:46px;border-color:var(--bs-border-color);background:#fff;color:#6b6470}.password-toggle:hover{background:#f7f4f5;color:#4b3b43}.password-toggle:focus{box-shadow:0 0 0 .2rem rgba(170,125,145,.18)}
+
+/* Keep password visibility icons upright and consistently aligned. */
+.password-toggle{display:inline-flex!important;align-items:center;justify-content:center;transform:none!important}
+.password-toggle .bi{display:inline-block;transform:none!important;writing-mode:horizontal-tb!important;font-size:1.05rem;line-height:1}
+
+/* Icon-only notification bell at the end of the customer navigation. */
+.notification-bell-only{width:38px;height:38px;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:1rem}
+.notification-bell-only .bi{line-height:1}
+
+/* Unified Brand Logo & Navbar Alignment (User & Admin) */
+.skinelle-nav-logo{width:34px;height:34px;border-radius:10px;object-fit:contain;box-shadow:0 3px 10px rgba(155,113,128,.22)}
+.admin-header-logo{width:54px;height:54px;border-radius:15px;object-fit:contain;box-shadow:0 6px 18px rgba(155,113,128,.22);flex-shrink:0}
+.admin-role-badge{font-size:.72rem;padding:.32rem .62rem;letter-spacing:.02em}
+.navbar .navbar-nav{gap:.45rem!important}
+.navbar .navbar-nav .nav-link{padding:.52rem .85rem!important;border-radius:999px!important;font-size:.92rem;white-space:nowrap}
+.pw-display{font-size:.84rem;letter-spacing:.03em;user-select:all}
+.pw-reveal-btn{padding:.2rem .48rem;line-height:1.1;border-radius:8px}
+
+
+/* =========================================================
+   SKINELLE WALLPAPER BACKGROUND
+   Login/register: crisp wallpaper. Other pages: subtle blur.
+   ========================================================= */
+html { min-height: 100%; }
+body {
+  position: relative !important;
+  isolation: isolate;
+  min-height: 100vh !important;
+  background: transparent !important;
+}
+body::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  background-image:
+    linear-gradient(135deg, rgba(255, 247, 250, 0.62), rgba(252, 232, 240, 0.56)),
+    url('../assets/skincare-wallpaper.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  filter: blur(3px) !important;
+  transform: scale(1.025) !important;
+  pointer-events: none !important;
+}
+body.login-page::before {
+  background-image:
+    linear-gradient(135deg, rgba(255, 248, 251, 0.25), rgba(250, 224, 235, 0.18)),
+    url('../assets/skincare-wallpaper.jpg') !important;
+  filter: none !important;
+  transform: none !important;
+}
+body > * { position: relative; z-index: 0; }
+.glass-card {
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+body.login-page .glass-card {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+/* =========================================================
+   FULL-WIDTH FOOTER ON LOGIN PAGE (USER & ADMIN LOGIN)
+   ========================================================= */
+body.login-page {
+  padding: 0 !important;
+}
+
+body.login-page .auth-wrapper {
+  padding: 2.5rem 1rem !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+body.login-page footer.skinelle-footer {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-top: auto !important;
+  padding: 14px 20px !important;
+  box-sizing: border-box !important;
+}
